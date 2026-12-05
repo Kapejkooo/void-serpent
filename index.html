@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Void Serpent – Kapejko Studios</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* layout: one pixel stage on top, a control deck under it; everything in the snake's own night-sky colours */
+:root{
+  color-scheme: dark;
+  --bg:#0a0c14; --panel:#10142a; --line:#1c2a5c; --ink:#dfe8ff; --dim:#8494c4;
+  --accent:#9fd0ff; --violet:#8f6fe0;
+  --display:'Silkscreen','Courier New',monospace;
+  --body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box}
+html,body{height:auto;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5;
+  padding-block:20px 32px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--accent)}
+.wrap{max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px}
+h1{font-family:var(--display);font-size:22px;font-weight:700;margin:0;letter-spacing:.04em;color:var(--ink)}
+.sub{color:var(--dim);font-size:13px;margin:0}
+.stage{border:1px solid var(--line);background:var(--bg);line-height:0}
+canvas{display:block;width:100%;max-width:100%;aspect-ratio:4/3;image-rendering:pixelated;image-rendering:crisp-edges}
+.status{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;font-family:var(--display);font-size:13px;
+  border:1px solid var(--line);border-top:0;background:var(--panel);padding:9px 12px;line-height:1.4}
+.status b{color:var(--accent);font-weight:400}
+.status span{color:var(--dim)}
+.dot{width:8px;height:8px;background:var(--accent);display:inline-block;margin-right:8px}
+.dot.think{background:var(--violet)}
+.groups{display:flex;flex-direction:column;gap:14px}
+.group h2{font-family:var(--display);font-size:12px;font-weight:400;color:var(--dim);letter-spacing:.08em;text-transform:uppercase;margin:0 0 6px}
+.opts b{color:var(--accent);font-weight:500;min-width:2.2em}
+.forms{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+button{font-family:var(--display);font-size:13px;color:var(--ink);background:var(--panel);border:1px solid var(--line);
+  padding:11px 8px;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:2px}
+button small{font-family:var(--body);font-size:11.5px;color:var(--dim)}
+button:hover{border-color:var(--dim)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button[aria-pressed="true"]{background:var(--line);border-color:var(--accent)}
+button[aria-pressed="true"] small{color:var(--ink)}
+.opts{display:flex;flex-wrap:wrap;gap:8px 22px;color:var(--dim);font-size:13.5px}
+.opts label{display:flex;align-items:center;gap:8px;cursor:pointer}
+.opts input{accent-color:#9fd0ff;width:16px;height:16px;margin:0}
+.opts input[type=range]{width:130px;height:auto}
+.note{color:var(--dim);font-size:13px;margin:0;max-width:65ch}
+.back{font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Void Serpent</h1>
+    <p class="sub">Anomaly's pet &middot; 288&times;216 pixel grid &middot; the head leads, the body follows its trail</p>
+  </header>
+
+  <div>
+    <div class="stage"><canvas id="cv" width="288" height="216" aria-label="Animated pixel-art snake"></canvas></div>
+    <div class="status"><div><i class="dot" id="dot"></i><b id="stForm">Infinity Cross</b></div><span id="stState">circling</span></div>
+  </div>
+
+  <div class="groups" id="forms"></div>
+
+  <div class="opts">
+    <label><input type="checkbox" id="optAuto"> Pet mode (picks forms by itself)</label>
+    <label><input type="checkbox" id="optOutline" checked> White outline</label>
+    <label><input type="checkbox" id="optPath"> Show spine dots</label>
+    <label>Form-change speed <input type="range" id="optSpeed" min="1" max="8" step="0.5" value="5"> <b id="speedVal">5x</b></label>
+  </div>
+
+  <p class="note">Click a form: the snake stops, thinks, then crawls into it head first. Nothing is morphed or swapped, and it picks a way in that goes around its own body instead of through it. Press F to talk to it: it takes an interactive form and turns its head to the diamond marker, which is the player. Move the mouse over the stage to move the player. Every shape is only the path the head took, with the body dragged along behind it.</p>
+  <p class="back"><a href="https://github.com/Kapejkooo/void-serpent">Source code on GitHub</a> · <a href="/projects.html">← Projects</a></p>
+</div>
+
+<script src="serpent.js"></script>
+</body>
+</html>
